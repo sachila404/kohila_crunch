@@ -1,0 +1,518 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .kc-wrap {
+    font-family: 'DM Sans', sans-serif;
+    background: #1a2e1a;
+    color: #e8dfc4;
+    max-width: 680px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .kc-topbar {
+    background: #c8920a;
+    padding: 8px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    color: #1a2e1a;
+    text-transform: uppercase;
+  }
+
+  .kc-hero {
+    padding: 40px 32px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    border-bottom: 1px solid #2e4a2e;
+  }
+
+  .kc-hero-left { max-width: 380px; }
+
+  .kc-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    line-height: 1;
+    color: #e8dfc4;
+    font-weight: 900;
+  }
+
+  .kc-hero h1 span {
+    color: #c8920a;
+    display: block;
+  }
+
+  .kc-tagline {
+    font-style: italic;
+    font-size: 14px;
+    color: #a8b89a;
+    margin: 12px 0 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .kc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .kc-badge {
+    border: 1px solid #c8920a;
+    color: #c8920a;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .kc-price-box {
+    background: #c8920a;
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+    min-width: 110px;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .kc-price-box .currency {
+    font-size: 11px;
+    font-weight: 500;
+    color: #1a2e1a;
+    letter-spacing: 0.1em;
+    display: block;
+  }
+
+  .kc-price-box .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: #1a2e1a;
+    line-height: 1;
+    display: block;
+  }
+
+  .kc-price-box .per {
+    font-size: 11px;
+    color: #3a5a1a;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .kc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #2e4a2e;
+  }
+
+  .kc-stat {
+    padding: 20px 16px;
+    border-right: 1px solid #2e4a2e;
+    text-align: center;
+  }
+
+  .kc-stat:last-child { border-right: none; }
+
+  .kc-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #c8920a;
+    display: block;
+  }
+
+  .kc-stat .lbl {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a9070;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .kc-allergen {
+    background: #2e1a0a;
+    border-left: 3px solid #c8920a;
+    padding: 14px 20px;
+    font-size: 12.5px;
+    color: #d4a86a;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .kc-allergen-icon {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #c8920a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c8920a;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .kc-allergen strong { color: #e8a050; }
+
+  .kc-section {
+    padding: 32px 32px 8px;
+  }
+
+  .kc-section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c8920a;
+    margin-bottom: 6px;
+  }
+
+  .kc-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #e8dfc4;
+    margin-bottom: 20px;
+  }
+
+  .kc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 32px 32px;
+  }
+
+  .kc-card {
+    background: #223022;
+    border: 1px solid #2e4a2e;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .kc-card-icon {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid #4a6a3a;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .kc-card h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e8dfc4;
+    margin-bottom: 6px;
+  }
+
+  .kc-card p {
+    font-size: 12px;
+    color: #7a9070;
+    line-height: 1.6;
+  }
+
+  .kc-audience {
+    padding: 0 32px 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .kc-aud-card {
+    background: #223022;
+    border: 1px solid #2e4a2e;
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .kc-aud-card .aud-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #c8920a;
+    display: block;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .kc-aud-card .aud-desc {
+    font-size: 11px;
+    color: #7a9070;
+    line-height: 1.4;
+  }
+
+  .kc-angles {
+    padding: 0 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .kc-angle {
+    background: #223022;
+    border: 1px solid #2e4a2e;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .kc-angle-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #c8920a;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+
+  .kc-angle h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e8dfc4;
+    margin-bottom: 4px;
+  }
+
+  .kc-angle p {
+    font-size: 12px;
+    color: #7a9070;
+    line-height: 1.6;
+  }
+
+  .kc-contact {
+    background: #223022;
+    margin: 0 32px 32px;
+    border: 1px solid #2e4a2e;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .kc-contact-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c8920a;
+    margin-bottom: 8px;
+  }
+
+  .kc-contact .phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #e8dfc4;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .kc-contact .availability {
+    font-size: 12px;
+    color: #7a9070;
+    margin-bottom: 16px;
+  }
+
+  .kc-contact .storage-note {
+    font-size: 12px;
+    color: #a8b89a;
+    border-top: 1px solid #2e4a2e;
+    padding-top: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .kc-footer {
+    background: #c8920a;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kc-footer .tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #1a2e1a;
+    font-weight: 700;
+  }
+
+  .kc-footer .meta {
+    font-size: 11px;
+    color: #3a5a1a;
+    letter-spacing: 0.06em;
+  }
+</style>
+
+<div class="kc-wrap">
+
+  <div class="kc-topbar">
+    <span>Food Science · Experimental Concept</span>
+    <span>Group No. 09 (FS)</span>
+  </div>
+
+  <div class="kc-hero">
+    <div class="kc-hero-left">
+      <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a9070;margin-bottom:10px;">Marketing Concept Panel · Kohila Crunch</div>
+      <h1>Kohila<span>Crunch</span></h1>
+      <p class="kc-tagline">Sri Lanka's boldest root, reborn as a snack.</p>
+      <div class="kc-badges">
+        <span class="kc-badge">100% Natural</span>
+        <span class="kc-badge">No Preservatives</span>
+        <span class="kc-badge">Traditional Recipe</span>
+        <span class="kc-badge">Coconut Oil Fried</span>
+      </div>
+    </div>
+    <div class="kc-price-box">
+      <span class="currency">LKR</span>
+      <span class="amount">100</span>
+      <span class="per">per 100g pack</span>
+    </div>
+  </div>
+
+  <div class="kc-stats">
+    <div class="kc-stat">
+      <span class="val">100g</span>
+      <span class="lbl">Net Weight</span>
+    </div>
+    <div class="kc-stat">
+      <span class="val">10</span>
+      <span class="lbl">Servings / Pack</span>
+    </div>
+    <div class="kc-stat">
+      <span class="val">10g</span>
+      <span class="lbl">Serving Size</span>
+    </div>
+    <div class="kc-stat">
+      <span class="val" style="font-size:14px;padding-top:4px;">Cool &amp; Dry</span>
+      <span class="lbl">Storage</span>
+    </div>
+  </div>
+
+  <div class="kc-allergen">
+    <div class="kc-allergen-icon">!</div>
+    <div>
+      <strong>Allergen warning:</strong> This product contains <strong>gluten</strong> (from all-purpose flour). Not suitable for individuals with gluten intolerance or coeliac disease.
+    </div>
+  </div>
+
+  <div class="kc-section">
+    <div class="kc-section-label">Core Selling Points</div>
+    <h2>Why Kohila Crunch stands out</h2>
+  </div>
+
+  <div class="kc-cards">
+    <div class="kc-card">
+      <div class="kc-card-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L9.5 6h4l-3.2 2.3 1.2 4L8 10 4.5 12.3l1.2-4L2.5 6h4z" stroke="#c8920a" stroke-width="1.2" fill="none"/></svg>
+      </div>
+      <h3>Rare local ingredient</h3>
+      <p>Kohila root — an underused Sri Lankan gem — gives this snack a story no competitor can copy.</p>
+    </div>
+    <div class="kc-card">
+      <div class="kc-card-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#c8920a" stroke-width="1.2"/><path d="M5.5 8l2 2 3-3" stroke="#c8920a" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Clean label promise</h3>
+      <p>Zero preservatives, zero additives. Every ingredient is a real food the consumer can picture.</p>
+    </div>
+    <div class="kc-card">
+      <div class="kc-card-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2c-3 0-5 2.5-5 5 0 3 2 5 5 5s5-2 5-5c0-2.5-2-5-5-5z" stroke="#c8920a" stroke-width="1.2" fill="none"/><path d="M8 6v2l1.5 1" stroke="#c8920a" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <h3>Deep cultural roots</h3>
+      <p>Goraka, turmeric, black pepper — flavours rooted in Ayurvedic Sri Lankan tradition.</p>
+    </div>
+  </div>
+
+  <div class="kc-section">
+    <div class="kc-section-label">Target Audience</div>
+    <h2>Who we're talking to</h2>
+  </div>
+
+  <div class="kc-audience">
+    <div class="kc-aud-card">
+      <span class="aud-title">18–35</span>
+      <span class="aud-desc">Urban millennials seeking authentic snacks</span>
+    </div>
+    <div class="kc-aud-card">
+      <span class="aud-title">SL</span>
+      <span class="aud-desc">Sri Lankan diaspora craving home flavours</span>
+    </div>
+    <div class="kc-aud-card">
+      <span class="aud-title">Clean Label</span>
+      <span class="aud-desc">Health-conscious natural snack shoppers</span>
+    </div>
+    <div class="kc-aud-card">
+      <span class="aud-title">Foodie</span>
+      <span class="aud-desc">Specialty market &amp; heritage food enthusiasts</span>
+    </div>
+  </div>
+
+  <div class="kc-section">
+    <div class="kc-section-label">Marketing Angles</div>
+    <h2>How we tell the story</h2>
+  </div>
+
+  <div class="kc-angles">
+    <div class="kc-angle">
+      <span class="kc-angle-num">1</span>
+      <div>
+        <h3>Heritage &amp; origin story</h3>
+        <p>"From the waterways of Sri Lanka to your hands" — lead with the Kohila root's cultural identity and rarity. Make the ingredient the hero.</p>
+      </div>
+    </div>
+    <div class="kc-angle">
+      <span class="kc-angle-num">2</span>
+      <div>
+        <h3>Clean snacking movement</h3>
+        <p>Position against processed junk — "You can read every ingredient." Appeal to the growing demand for transparent, natural snack foods.</p>
+      </div>
+    </div>
+    <div class="kc-angle">
+      <span class="kc-angle-num">3</span>
+      <div>
+        <h3>Spice &amp; crunch sensory hook</h3>
+        <p>Lead with the crunch. Short video of the fry, the bite, the texture — sensory marketing sells snacks faster than any tagline.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 0 32px 4px;">
+    <div class="kc-section-label" style="padding:0;">For Inquiries</div>
+  </div>
+
+  <div class="kc-contact">
+    <div class="kc-contact-label">Contact Us</div>
+    <span class="phone">+94 75 030 1940</span>
+    <div class="availability">Available for product, order &amp; distribution inquiries</div>
+    <div class="storage-note">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="#a8b89a" stroke-width="1.2"/><path d="M5 3V2.5a2 2 0 014 0V3" stroke="#a8b89a" stroke-width="1.2"/></svg>
+      <span>Store in a cool, dry place away from direct sunlight. Keep sealed after opening.</span>
+    </div>
+  </div>
+
+  <div class="kc-footer">
+    <span class="tagline">"Rooted in tradition. Fried to perfection."</span>
+    <span class="meta">Experimental concept · Group No. 09 (FS)</span>
+  </div>
+
+</div>
